@@ -1,0 +1,18 @@
+{% load static %}
+<article class="card">
+  <div class="card__photo">
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+    <span class="tag"><span class="tag__amount">{{ product.price|floatformat:0 }}</span></span>
+  </div>
+  <div class="card__body">
+    <h3 class="card__name">{{ product.name }}</h3>
+    {% if product.description %}
+      <p class="card__desc">{{ product.description|truncatewords:16 }}</p>
+    {% endif %}
+    <a class="btn-whatsapp"
+       href="https://wa.me/{{ WHATSAPP_NUMBER }}?text={{ product.whatsapp_text|urlencode }}"
+       target="_blank" rel="noopener">
+      Enquire on WhatsApp
+    </a>
+  </div>
+</article>

@@ -1,0 +1,43 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+
+<section class="hero">
+  <a href="{% url 'catalog:agric' %}" class="hero__half hero__half--agric">
+    <span class="hero__eyebrow">The farm counter</span>
+    <h2 class="hero__title">Agric</h2>
+    <p class="hero__desc">Fowl breeds, turkey feed, supplements and fertilizer.</p>
+    <span class="hero__cta">Browse Agric &rarr;</span>
+  </a>
+  <a href="{% url 'catalog:fashion' %}" class="hero__half hero__half--fashion">
+    <span class="hero__eyebrow">The style counter</span>
+    <h2 class="hero__title">Fashion</h2>
+    <p class="hero__desc">Clothes, bags and shoes, picked and ready to wear.</p>
+    <span class="hero__cta">Browse Fashion &rarr;</span>
+  </a>
+</section>
+
+{% if agric_preview %}
+<section class="wrap preview">
+  <h3 class="preview__title preview__title--agric">Latest from Agric</h3>
+  <div class="grid">
+    {% for product in agric_preview %}{% include "catalog/_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if fashion_preview %}
+<section class="wrap preview">
+  <h3 class="preview__title preview__title--fashion">Latest from Fashion</h3>
+  <div class="grid">
+    {% for product in fashion_preview %}{% include "catalog/_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if not agric_preview and not fashion_preview %}
+<section class="wrap empty-state">
+  <p>No products yet &mdash; log into <code>/admin/</code> to add the first one.</p>
+</section>
+{% endif %}
+
+{% endblock %}

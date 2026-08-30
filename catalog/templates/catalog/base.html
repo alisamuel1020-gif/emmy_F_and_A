@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Emma Agric &amp; Fashion{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'catalog/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="{% url 'catalog:home' %}" class="brand">
+        <span class="brand__mark">EA</span>
+        <span class="brand__name">Emma <em>Agric</em> &amp; <em>Fashion</em></span>
+      </a>
+      <nav class="site-nav">
+        <a href="{% url 'catalog:agric' %}">Agric</a>
+        <a href="{% url 'catalog:fashion' %}">Fashion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Browse, then message us on WhatsApp to place an order.</p>
+    </div>
+  </footer>
+</body>
+</html>

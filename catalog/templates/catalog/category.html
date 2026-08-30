@@ -1,0 +1,21 @@
+{% extends "catalog/base.html" %}
+{% block title %}{{ category_name }} &mdash; Emma Agric &amp; Fashion{% endblock %}
+{% block content %}
+
+<section class="wrap category-head category-head--{{ category_key }}">
+  <h2>{{ category_name }}</h2>
+</section>
+
+<section class="wrap">
+  {% if products %}
+    <div class="grid">
+      {% for product in products %}{% include "catalog/_product_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Nothing here yet &mdash; check back soon.</p>
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}
